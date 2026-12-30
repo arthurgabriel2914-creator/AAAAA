@@ -1,0 +1,240 @@
+# ============================================================
+#   AuroraModeração - config.yml
+#   Mensagens e cores ficam em messages.yml (formato MiniMessage)
+# ============================================================
+
+style:
+  # Fonte pequena (ꜱᴍᴀʟʟ ᴄᴀᴘꜱ) nas mensagens e menus
+  small-caps: true
+
+punishments:
+  default-reason: "Sem motivo informado"
+  # Mostra o nome do staff na tela de ban? (false = "Staff")
+  show-staff-on-screen: false
+  # Texto de apelacao mostrado na tela de ban
+  appeal: "Discord do servidor"
+  # Anuncia punicoes para todo o servidor (a staff sempre recebe o aviso detalhado)
+  public-broadcast: true
+  # Duracoes e motivos que aparecem no menu (/aurora)
+  durations: ["1h", "6h", "1d", "7d", "30d", "perm", "auto"]
+  reasons:
+    - "Hack / vantagem ilícita"
+    - "Abuso de bug"
+    - "Toxicidade"
+    - "Spam / flood"
+    - "Divulgação"
+    - "Griefing"
+    - "Burlar punição"
+  # Duracao "auto": sobe um degrau a cada reincidencia no mesmo motivo (ban e mute contam separado)
+  escalation:
+    "Toxicidade": ["1h", "1d", "7d", "30d"]
+    "Spam / flood": ["1h", "6h", "1d", "7d"]
+    "Divulgação": ["1d", "7d", "perm"]
+    "Griefing": ["1d", "7d", "30d", "perm"]
+    "Abuso de bug": ["1d", "7d", "30d"]
+    "Hack / vantagem ilícita": ["30d", "perm"]
+  # Limite por cargo: de a permissao aurora.limit.<nome>. "nao" = nao pode, "perm" = sem limite.
+  # Quem tem aurora.limit.bypass (op) ou nenhum cargo abaixo nao tem limite.
+  limits:
+    ajudante:
+      mute: "1h"
+      ban: "nao"
+    moderador:
+      mute: "7d"
+      ban: "7d"
+    smod:
+      mute: "30d"
+      ban: "30d"
+  # 0 = desligado. Ao atingir N avisos ativos o jogador recebe um ban automatico.
+  auto-ban-warns: 0
+  auto-ban-duration: "1d"
+  # Comandos bloqueados enquanto o jogador esta mutado (sem o "/")
+  mute-blocked-commands: [msg, tell, w, whisper, r, reply, me, say, t, m]
+
+vanish:
+  bossbar: true
+
+discord:
+  # URL do webhook do canal (vazio = desligado). Nao publique esta URL.
+  webhook-url: ""
+  events:
+    punishments: true
+    alerts: true
+    rollback: true
+    chat-filter: false
+
+alts:
+  # IPs que nao ligam contas entre si (ex.: proxy sem repasse de IP)
+  ignored-ips: ["127.0.0.1"]
+
+freeze:
+  # Comandos que um jogador congelado ainda pode usar
+  allowed-commands: [msg, tell, w, r, reply]
+  # Se o jogador sair do servidor congelado, aplica ban automatico
+  punish-on-quit: false
+  quit-ban-duration: "7d"
+  quit-ban-reason: "Deslogou durante o freeze"
+
+voice:
+  # Quem esta mutado no chat tambem fica mudo no voicechat
+  follow-chat-mute: true
+
+broadcast:
+  # Permite tags MiniMessage no /broadcast (ex.: <red>, <gradient:...>)
+  allow-minimessage: true
+
+protection:
+  enabled: true
+  # Nomes e IPs que ignoram antibot, limites e anti-VPN no login
+  bypass-names: []
+  ip-whitelist: ["127.0.0.1"]
+
+  antibot:
+    enabled: true
+    # N tentativas de login em "window-seconds" ativam o modo ataque
+    join-threshold: 8
+    window-seconds: 10
+    # Durante o ataque so entram jogadores que ja jogaram aqui antes
+    attack-duration-seconds: 120
+
+  name-filter:
+    enabled: true
+    regex: '^[A-Za-z0-9_.]{3,16}$'
+    blocked-patterns:
+      - '(?i)^(mcstorm|bot_?\d{3,}).*'
+
+  ip-limits:
+    # Contas online ao mesmo tempo no mesmo IP (0 = sem limite)
+    max-accounts-per-ip: 3
+    # Tentativas de login do mesmo IP dentro da janela (0 = sem limite)
+    max-logins-per-window: 4
+    window-seconds: 30
+
+  anti-vpn:
+    # Consulta ip-api.com (gratuito, HTTP, ~45 consultas/min). Se falhar, o jogador entra.
+    # Para protecao seria contra VPN, use um plugin dedicado como o Connection Guard.
+    enabled: false
+    block-hosting: false
+    allowed-names: []
+
+  chat:
+    enabled: true
+    min-delay-ms: 600
+    repeat-block-seconds: 15
+    caps:
+      enabled: true
+      min-length: 8
+      max-percent: 70
+    block-links: true
+    link-whitelist: []
+    # Comparacao por palavra inteira, ignora maiusculas, leet (4=a, 3=e...) e letras repetidas
+    blocked-words: [fdp, vtnc, arrombado, retardado, otario, desgraçado]
+    alert-staff: true
+
+  commands:
+    cooldown-ms: 400
+    # Comandos escondidos de quem nao tem aurora.protection.bypass (sem o "/")
+    blocked:
+      - "plugins"
+      - "pl"
+      - "bukkit:plugins"
+      - "bukkit:pl"
+      - "version"
+      - "ver"
+      - "bukkit:version"
+      - "bukkit:ver"
+      - "about"
+      - "bukkit:about"
+      - "icanhasbukkit"
+      - "?"
+      - "bukkit:?"
+
+# ============================================================
+#   AuroraProtect (historico de blocos, baus, mortes, chat... + rollback)
+#   Banco: plugins/AuroraModeracao/auroraprotect.db (SQLite)
+# ============================================================
+auroraprotect:
+  enabled: true
+  # menu = resultados em GUI | chat = resultados no chat (use -m / -c no comando para forcar)
+  lookup-output: menu
+  default-radius: 10
+  # Maior raio de rollback sem a permissao aurora.protect.global (0 = sem limite)
+  max-radius: 100
+  lookup-limit: 500
+  results-per-page: 8
+  flush-interval-ticks: 40
+  # Apaga registros mais velhos que X dias automaticamente (0 = nunca)
+  retention-days: 0
+  rollback:
+    # Quanto tempo (ms) por tick o rollback pode usar no servidor
+    ms-per-tick: 20
+    max-rows: 500000
+  log:
+    blocks: true
+    explosions: true
+    fire: true
+    buckets: true
+    containers: true
+    kills: true
+    mob-kills: true
+    chat: true
+    commands: true
+    sessions: true
+  ignored-worlds: []
+  # Nomes de jogadores (ou #fogo, #creeper...) que nao devem ser registrados
+  ignored-users: []
+  # Comandos que NUNCA devem ser gravados (senhas!)
+  ignored-commands:
+    - login
+    - l
+    - logar
+    - register
+    - reg
+    - registrar
+    - changepassword
+    - changepass
+    - nlogin
+    - authme
+    - 2fa
+    - totp
+    - unregister
+
+# ============================================================
+#   AuroraRestore (backup e restauracao de inventario / bau do fim)
+#   Banco: plugins/AuroraModeracao/aurorarestore.db (SQLite)
+# ============================================================
+aurorarestore:
+  enabled: true
+  # apaga backups mais velhos que X dias ao iniciar e no /vr cleanup (0 = nunca)
+  cleanup-after-days: 14
+  list-limit: 500
+  # backup periodico de todos os jogadores online
+  automatic-backup:
+    enabled: true
+    seconds: 180
+  # nao grava o backup automatico/bau do fim se nada mudou desde o ultimo
+  skip-unchanged-automatic: true
+  enabled-backups:
+    death: true
+    join: true
+    quit: true
+    world-change: true
+    gamemode-change: true
+    ender-chest: true
+  # quantos backups guardar por jogador (-1 = ilimitado)
+  save-limits:
+    death: -1
+    join: 20
+    quit: 20
+    world-change: 20
+    gamemode-change: 20
+    ender-chest: 30
+    manual: -1
+    automatic: 40
+    pre-restore: 20
+    total: -1
+
+
+# Rastreio de origem (/origem)
+origem:
+  dias: 30   # por quantos dias guardar o registro de itens empilhaveis

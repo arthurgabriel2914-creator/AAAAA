@@ -1,0 +1,665 @@
+name: AuroraModeracao
+version: '${project.version}'
+main: dev.auroramoderacao.AuroraModeracao
+api-version: '1.21'
+author: oiVoid
+description: Moderacao completa com menu, vanish, freeze, invsee, protecao, voicechat e AuroraProtect (logs + rollback) e AuroraRestore (backup de inventario).
+softdepend: [voicechat]
+
+commands:
+  seen:
+    description: Mostra ha quanto tempo saiu
+    aliases: [visto]
+    usage: "/seen <jogador>"
+  whois:
+    description: Informacoes do jogador
+    aliases: [info]
+    usage: "/whois [jogador]"
+  near:
+    description: Jogadores proximos
+    aliases: [perto]
+    usage: "/near "
+  flyspeed:
+    description: Velocidade de voo
+    aliases: [velvoo]
+    usage: "/flyspeed <1-10> [jogador]"
+  walkspeed:
+    description: Velocidade andando
+    aliases: [velandar]
+    usage: "/walkspeed <1-10> [jogador]"
+  heal:
+    description: Cura um jogador
+    aliases: [curar]
+    usage: /heal [jogador]
+  feed:
+    description: Enche a fome
+    aliases: [alimentar]
+    usage: /feed [jogador]
+  fly:
+    description: Liga o voo
+    aliases: [voar]
+    usage: /fly [jogador]
+  god:
+    description: Fica imortal
+    aliases: [deus]
+    usage: /god [jogador]
+  speed:
+    description: Muda a velocidade
+    aliases: [velocidade]
+    usage: /speed <1-10> [jogador]
+  gm:
+    description: Muda o modo de jogo
+    aliases: [modo]
+    usage: /gm <0|1|2|3> [jogador]
+  tphere:
+    description: Puxa um jogador
+    aliases: [puxar]
+    usage: /tphere <jogador>
+  ping:
+    description: Mostra o ping
+    aliases: [latencia]
+    usage: /ping [jogador]
+  suporte:
+    description: Pede ajuda para a staff
+    usage: /suporte <motivo> | responder <msg> | cancelar
+  suporteadmin:
+    description: Atende os chamados de suporte
+    aliases: [sadmin]
+    usage: /suporteadmin [acao] [id] [texto]
+  staffchat:
+    description: Chat privado da staff
+    aliases: [sc]
+    usage: /staffchat [mensagem]
+    permission: aurora.staffchat
+  staff:
+    description: Liga ou desliga o modo staff
+    aliases: [modstaff, staffmode]
+    usage: /staff
+    permission: aurora.staff
+  note:
+    description: Notas internas sobre um jogador
+    aliases: [nota, notes]
+    usage: /note <jogador> [add <texto>|remove <numero>]
+    permission: aurora.note
+  alts:
+    description: Contas que usaram o mesmo IP
+    usage: /alts <jogador>
+    permission: aurora.alts
+  origem:
+    description: Mostra de onde veio um item
+    aliases: [origin, rastrear]
+    usage: /origem [jogador] [material]
+    permission: aurora.origem
+  aurora:
+    description: Abre o painel do AuroraModeração
+    aliases: [am, moderacao]
+    usage: /aurora [reload|help]
+  ban:
+    description: Bane um jogador (permanente ou temporario)
+    aliases: [tempban, banir]
+    usage: /ban <jogador> [duracao] [motivo] [-s]
+    permission: aurora.ban
+  ipban:
+    description: Bane o IP de um jogador
+    usage: /ipban <jogador|ip> [duracao] [motivo]
+    permission: aurora.ipban
+  unban:
+    description: Remove o banimento de um jogador ou IP
+    aliases: [pardon, desbanir]
+    usage: /unban <jogador|ip>
+    permission: aurora.unban
+  kick:
+    description: Expulsa um jogador
+    aliases: [expulsar]
+    usage: /kick <jogador> [motivo]
+    permission: aurora.kick
+  mute:
+    description: Muta um jogador no chat (e no voicechat)
+    aliases: [tempmute, mutar]
+    usage: /mute <jogador> [duracao] [motivo] [-s]
+    permission: aurora.mute
+  unmute:
+    description: Desmuta um jogador
+    aliases: [desmutar]
+    usage: /unmute <jogador>
+    permission: aurora.unmute
+  warn:
+    description: Da um aviso a um jogador
+    aliases: [avisar]
+    usage: /warn <jogador> [motivo]
+    permission: aurora.warn
+  history:
+    description: Mostra o historico de punicoes
+    aliases: [hist, punicoes]
+    usage: /history <jogador>
+    permission: aurora.history
+  banlist:
+    description: Lista os banimentos ativos
+    usage: /banlist
+    permission: aurora.banlist
+  vanish:
+    description: Fica invisivel para os jogadores
+    aliases: [v]
+    usage: /vanish [on|off|toggle|list|status|visibilidade|pickup|fake]
+    permission: aurora.vanish
+  freeze:
+    description: Congela ou descongela um jogador
+    aliases: [ss, congelar]
+    usage: /freeze <jogador>
+    permission: aurora.freeze
+  unfreeze:
+    description: Descongela um jogador
+    aliases: [descongelar]
+    usage: /unfreeze <jogador>
+    permission: aurora.freeze
+  invsee:
+    description: Abre o inventario completo de um jogador (com armadura e offhand)
+    aliases: [inv]
+    usage: /invsee <jogador>
+    permission: aurora.invsee
+  endersee:
+    description: Abre o bau do fim de um jogador
+    aliases: [ec, enderchest]
+    usage: /endersee <jogador>
+    permission: aurora.enderchest
+  broadcast:
+    description: Envia um aviso para o servidor
+    aliases: [bc, aviso]
+    usage: /broadcast [title|actionbar|all] <mensagem>
+    permission: aurora.broadcast
+  vbroadcast:
+    description: Inicia ou encerra um aviso por voz
+    aliases: [vbc]
+    usage: /vbroadcast [end]
+    permission: aurora.voice
+  vmute:
+    description: Muta um jogador no voicechat
+    usage: /vmute <jogador>
+    permission: aurora.voice
+  vunmute:
+    description: Desmuta um jogador no voicechat
+    usage: /vunmute <jogador>
+    permission: aurora.voice
+  vmuteall:
+    description: Muta todos no voicechat
+    usage: /vmuteall
+    permission: aurora.voice
+  vunmuteall:
+    description: Libera o voicechat para todos
+    usage: /vunmuteall
+    permission: aurora.voice
+  lockdown:
+    description: Bloqueia a entrada de novos jogadores
+    aliases: [ld]
+    usage: /lockdown [on|off]
+    permission: aurora.protection
+  chat:
+    description: Controla o chat (clear, lock, unlock, slow)
+    usage: /chat <clear|lock|unlock|slow> [segundos]
+    permission: aurora.chat
+  aurorarestore:
+    description: AuroraRestore - backups e restauracao de inventario
+    aliases: [vr, invrestore, inventoryrestore, axir]
+    usage: /aurorarestore <view|latest|save|saveall|cleanup|help>
+  auroraprotect:
+    description: AuroraProtect - historico de blocos, baus, mortes, chat e rollback
+    aliases: [vp, co, coreprotect]
+    usage: /auroraprotect <inspect|lookup|rollback|restore|undo|near|purge|status|menu|help>
+
+permissions:
+  aurora.origem:
+    description: Ver a origem dos itens
+    default: op
+  aurora.admin:
+    description: Todas as permissoes do AuroraModeracao
+    default: op
+    children:
+      aurora.punish.offline: true
+      aurora.silent: true
+      aurora.unban.others: true
+      aurora.unmute.others: true
+      aurora.enderchest.edit: true
+      aurora.note.remove: true
+      aurora.vanish.pickup: true
+      aurora.vanish.fake: true
+      aurora.vanish.invisible: true
+      aurora.broadcast.title: true
+      aurora.voice.mute: true
+      aurora.voice.muteall: true
+      aurora.voice.broadcast: true
+      aurora.chat.clear: true
+      aurora.chat.lock: true
+      aurora.chat.slow: true
+      aurora.lockdown: true
+      aurora.menu: true
+      aurora.origem: true
+      aurora.staffchat: true
+      aurora.staff: true
+      aurora.note: true
+      aurora.alts: true
+      aurora.limit.bypass: true
+      aurora.ban: true
+      aurora.ipban: true
+      aurora.unban: true
+      aurora.kick: true
+      aurora.mute: true
+      aurora.unmute: true
+      aurora.warn: true
+      aurora.history: true
+      aurora.banlist: true
+      aurora.vanish: true
+      aurora.vanish.see: true
+      aurora.freeze: true
+      aurora.freeze.bypass: true
+      aurora.invsee: true
+      aurora.invsee.edit: true
+      aurora.invsee.exempt: true
+      aurora.enderchest: true
+      aurora.broadcast: true
+      aurora.voice: true
+      aurora.voice.bypass: true
+      aurora.protection: true
+      aurora.protection.bypass: true
+      aurora.chat: true
+      aurora.notify: true
+      aurora.reload: true
+      aurora.exempt: true
+      aurora.protect: true
+      aurora.restore: true
+      aurora.cmd.seen: true
+      aurora.cmd.whois: true
+      aurora.cmd.near: true
+      aurora.cmd.flyspeed: true
+      aurora.cmd.walkspeed: true
+      aurora.cmd.ping: true
+      aurora.cmd.heal: true
+      aurora.cmd.feed: true
+      aurora.cmd.fly: true
+      aurora.cmd.gm: true
+      aurora.cmd.tphere: true
+      aurora.cmd.god: true
+      aurora.cmd.speed: true
+      aurora.cmd.others: true
+      aurora.suporte.admin: true
+      aurora.suporte.tp: true
+      aurora.suporte.logs: true
+      aurora.suporte.puxar: true
+      aurora.suporte.others: true
+  aurora.menu:
+    default: op
+  aurora.staffchat:
+    default: op
+  aurora.staff:
+    default: op
+  aurora.note:
+    default: op
+  aurora.alts:
+    default: op
+  aurora.limit.bypass:
+    description: Ignora os limites de duracao por cargo
+    default: op
+  aurora.limit.ajudante:
+    default: false
+  aurora.limit.moderador:
+    default: false
+  aurora.ban:
+    default: op
+  aurora.ipban:
+    default: op
+  aurora.unban:
+    default: op
+  aurora.kick:
+    default: op
+  aurora.mute:
+    default: op
+  aurora.unmute:
+    default: op
+  aurora.warn:
+    default: op
+  aurora.history:
+    default: op
+  aurora.banlist:
+    default: op
+  aurora.vanish:
+    default: op
+  aurora.vanish.see:
+    description: Ve jogadores em vanish (com brilho)
+    default: op
+  aurora.freeze:
+    default: op
+  aurora.freeze.bypass:
+    description: Nao pode ser congelado
+    default: op
+  aurora.invsee:
+    default: op
+  aurora.invsee.edit:
+    description: Pode mover itens no invsee
+    default: op
+    children:
+      aurora.enderchest.edit: true
+  aurora.invsee.exempt:
+    description: Nao pode ter o inventario aberto
+    default: false
+  aurora.enderchest:
+    default: op
+  aurora.broadcast:
+    default: op
+  aurora.voice:
+    default: op
+    children:
+      aurora.voice.mute: true
+      aurora.voice.muteall: true
+      aurora.voice.broadcast: true
+  aurora.voice.bypass:
+    description: Fala mesmo com voz mutada ou durante broadcast
+    default: op
+  aurora.protection:
+    default: op
+    children:
+      aurora.lockdown: true
+  aurora.protection.bypass:
+    description: Ignora filtros de chat, antibot e lockdown
+    default: op
+  aurora.chat:
+    default: op
+    children:
+      aurora.chat.clear: true
+      aurora.chat.lock: true
+      aurora.chat.slow: true
+  aurora.notify:
+    description: Recebe alertas da staff
+    default: op
+  aurora.reload:
+    default: op
+  aurora.exempt:
+    description: Nao pode ser punido
+    default: op
+  aurora.protect:
+    description: Todas as permissoes do AuroraProtect
+    default: op
+    children:
+      aurora.protect.menu: true
+      aurora.protect.inspect: true
+      aurora.protect.lookup: true
+      aurora.protect.rollback: true
+      aurora.protect.global: true
+      aurora.protect.purge: true
+      aurora.protect.tp: true
+      aurora.protect.status: true
+      aurora.protect.ip: true
+  aurora.protect.menu:
+    default: op
+  aurora.protect.inspect:
+    description: Usa o inspetor de blocos
+    default: op
+  aurora.protect.lookup:
+    description: Busca no historico
+    default: op
+  aurora.protect.rollback:
+    description: Rollback, restore e undo
+    default: op
+  aurora.protect.global:
+    description: Rollback global ou acima do raio maximo
+    default: op
+  aurora.protect.purge:
+    description: Apaga registros antigos
+    default: op
+  aurora.protect.tp:
+    description: Teleporta pelos resultados
+    default: op
+  aurora.protect.status:
+    default: op
+  aurora.protect.ip:
+    description: Ve IPs nas sessoes do menu
+    default: op
+  aurora.restore:
+    description: Todas as permissoes do AuroraRestore
+    default: op
+    children:
+      aurora.restore.view: true
+      aurora.restore.restore: true
+      aurora.restore.take: true
+      aurora.restore.teleport: true
+      aurora.restore.export: true
+      aurora.restore.save: true
+      aurora.restore.cleanup: true
+  aurora.restore.view:
+    description: Abre os backups de inventario
+    default: op
+  aurora.restore.restore:
+    description: Restaura inventario/bau do fim de um jogador
+    default: op
+  aurora.restore.take:
+    description: Pega copias de itens do preview
+    default: op
+  aurora.restore.teleport:
+    description: Teleporta ate o local do backup
+    default: op
+  aurora.restore.export:
+    description: Exporta backup em shulkers
+    default: op
+  aurora.restore.save:
+    description: Cria backups manuais
+    default: op
+  aurora.restore.cleanup:
+    description: Apaga backups antigos
+    default: op
+  aurora.restore.dontsave:
+    description: Nao tem backups automaticos
+    default: false
+  aurora.punish.offline:
+    description: Punir jogadores offline
+    default: op
+  aurora.silent:
+    description: Usar -s para punir sem anuncio
+    default: op
+  aurora.unban.others:
+    description: Desbanir punicoes de outro staff
+    default: op
+  aurora.unmute.others:
+    description: Desmutar punicoes de outro staff
+    default: op
+  aurora.enderchest.edit:
+    description: Editar o bau do fim
+    default: op
+  aurora.note.remove:
+    description: Apagar notas
+    default: op
+  aurora.vanish.pickup:
+    description: Coletar itens em vanish
+    default: op
+  aurora.vanish.fake:
+    description: Avisos falsos de entrada/saida
+    default: op
+  aurora.vanish.invisible:
+    description: Ficar invisivel ate para a staff
+    default: op
+  aurora.broadcast.title:
+    description: Aviso em titulo/actionbar
+    default: op
+  aurora.voice.mute:
+    description: Mutar um jogador no voice
+    default: op
+  aurora.voice.muteall:
+    description: Mutar todos no voice
+    default: op
+  aurora.voice.broadcast:
+    description: Falar para todos no voice
+    default: op
+  aurora.chat.clear:
+    description: Limpar o chat
+    default: op
+  aurora.chat.lock:
+    description: Trancar o chat
+    default: op
+  aurora.chat.slow:
+    description: Modo lento
+    default: op
+  aurora.lockdown:
+    description: Bloquear entradas
+    default: op
+  aurora.limit.smod:
+    default: false
+  aurora.peso.ajudante:
+    default: false
+  aurora.peso.moderador:
+    default: false
+  aurora.peso.smod:
+    default: false
+  aurora.peso.admin:
+    default: false
+  aurora.grupo.ajudante:
+    description: Pacote do cargo ajudante
+    default: false
+    children:
+      aurora.cmd.seen: true
+      aurora.cmd.ping: true
+      aurora.suporte.admin: true
+      aurora.suporte.tp: true
+      aurora.suporte.logs: true
+      minecraft.command.teleport: true
+      aurora.peso.ajudante: true
+      aurora.menu: true
+      aurora.staffchat: true
+      aurora.note: true
+      aurora.history: true
+      aurora.notify: true
+      aurora.warn: true
+      aurora.kick: true
+      aurora.mute: true
+      aurora.unmute: true
+      aurora.origem: true
+      aurora.protect.menu: true
+      aurora.protect.inspect: true
+      aurora.protect.lookup: true
+      aurora.chat.slow: true
+      aurora.limit.ajudante: true
+  aurora.grupo.moderador:
+    description: Pacote do cargo moderador
+    default: false
+    children:
+      aurora.cmd.whois: true
+      aurora.cmd.near: true
+      aurora.cmd.heal: true
+      aurora.cmd.feed: true
+      aurora.cmd.fly: true
+      aurora.cmd.gm: true
+      aurora.cmd.tphere: true
+      aurora.suporte.puxar: true
+      minecraft.command.gamemode: true
+      aurora.grupo.ajudante: true
+      aurora.peso.moderador: true
+      aurora.staff: true
+      aurora.vanish: true
+      aurora.vanish.see: true
+      aurora.freeze: true
+      aurora.invsee: true
+      aurora.enderchest: true
+      aurora.ban: true
+      aurora.unban: true
+      aurora.alts: true
+      aurora.banlist: true
+      aurora.punish.offline: true
+      aurora.silent: true
+      aurora.chat.clear: true
+      aurora.chat.lock: true
+      aurora.voice.mute: true
+      aurora.protect.tp: true
+      aurora.protect.status: true
+      aurora.restore.view: true
+      aurora.protection.bypass: true
+      aurora.limit.moderador: true
+  aurora.grupo.smod:
+    description: Pacote do cargo smod
+    default: false
+    children:
+      aurora.cmd.flyspeed: true
+      aurora.cmd.walkspeed: true
+      aurora.cmd.god: true
+      aurora.cmd.speed: true
+      aurora.cmd.others: true
+      aurora.suporte.others: true
+      minecraft.command.time: true
+      minecraft.command.weather: true
+      minecraft.command.effect: true
+      aurora.grupo.moderador: true
+      aurora.peso.smod: true
+      aurora.unban.others: true
+      aurora.unmute.others: true
+      aurora.invsee.edit: true
+      aurora.note.remove: true
+      aurora.broadcast: true
+      aurora.broadcast.title: true
+      aurora.vanish.pickup: true
+      aurora.vanish.fake: true
+      aurora.vanish.invisible: true
+      aurora.voice.muteall: true
+      aurora.voice.broadcast: true
+      aurora.voice.bypass: true
+      aurora.lockdown: true
+      aurora.protect.rollback: true
+      aurora.restore.restore: true
+      aurora.restore.save: true
+      aurora.restore.teleport: true
+      aurora.limit.smod: true
+  aurora.grupo.admin:
+    description: Pacote do cargo admin
+    default: false
+    children:
+      minecraft.command.give: true
+      minecraft.command.enchant: true
+      minecraft.command.clear: true
+      minecraft.command.selector: true
+      aurora.grupo.smod: true
+      aurora.peso.admin: true
+      aurora.ipban: true
+      aurora.protect.global: true
+      aurora.protect.purge: true
+      aurora.protect.ip: true
+      aurora.restore.take: true
+      aurora.restore.export: true
+      aurora.restore.cleanup: true
+      aurora.protection: true
+      aurora.freeze.bypass: true
+      aurora.reload: true
+      aurora.limit.bypass: true
+  aurora.suporte:
+    default: true
+  aurora.suporte.admin:
+    default: op
+  aurora.suporte.tp:
+    default: op
+  aurora.suporte.logs:
+    default: op
+  aurora.suporte.puxar:
+    default: op
+  aurora.suporte.others:
+    default: op
+  aurora.cmd.ping:
+    default: op
+  aurora.cmd.heal:
+    default: op
+  aurora.cmd.feed:
+    default: op
+  aurora.cmd.fly:
+    default: op
+  aurora.cmd.gm:
+    default: op
+  aurora.cmd.tphere:
+    default: op
+  aurora.cmd.god:
+    default: op
+  aurora.cmd.speed:
+    default: op
+  aurora.cmd.others:
+    default: op
+  aurora.cmd.seen:
+    default: op
+  aurora.cmd.whois:
+    default: op
+  aurora.cmd.near:
+    default: op
+  aurora.cmd.flyspeed:
+    default: op
+  aurora.cmd.walkspeed:
+    default: op
